@@ -1,0 +1,225 @@
+.graph-grid {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+	padding: 4px;
+	width: 100%;
+}
+
+.graph-grid-placeholder,
+.graph-grid-empty,
+.graph-grid-error {
+	align-items: center;
+	color: var(--text-color-secondary, #768d99);
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	padding: 12px;
+	text-align: center;
+}
+
+.graph-grid-board {
+	display: grid;
+	flex: 1;
+	gap: 8px;
+	grid-auto-rows: minmax(96px, 1fr);
+	min-height: 0;
+	overflow: auto;
+}
+
+.graph-grid-cell {
+	background: var(--layer-background, rgba(0, 0, 0, 0.03));
+	border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+	border-radius: 4px;
+	box-sizing: border-box;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	min-height: 96px;
+	min-width: 0;
+	overflow: hidden;
+	padding: 8px;
+	position: relative;
+	transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.graph-grid-cell:hover,
+.graph-grid-cell:focus-visible {
+	border-color: var(--color-blue, #0275b8);
+	box-shadow: 0 0 0 1px var(--color-blue, #0275b8);
+	outline: none;
+	transform: translateY(-1px);
+}
+
+.graph-grid-cell-header {
+	align-items: center;
+	display: flex;
+	gap: 6px;
+	justify-content: space-between;
+	margin-bottom: 4px;
+	min-height: 18px;
+}
+
+.graph-grid-host {
+	color: var(--text-color, #1f2c33);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.graph-grid-badge {
+	border-radius: 3px;
+	color: #fff;
+	flex: 0 0 auto;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	min-width: 14px;
+	padding: 3px 5px;
+	text-align: center;
+}
+
+.graph-grid-badge-sev-0 { background: #97aab3; }
+.graph-grid-badge-sev-1 { background: #7499ff; }
+.graph-grid-badge-sev-2 { background: #ffc859; color: #1f2c33; }
+.graph-grid-badge-sev-3 { background: #ffa059; }
+.graph-grid-badge-sev-4 { background: #e97659; }
+.graph-grid-badge-sev-5 { background: #e45959; }
+
+.graph-grid-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 0;
+	position: relative;
+}
+
+.graph-grid-value {
+	color: var(--text-color, #1f2c33);
+	font-size: clamp(18px, 3.2vw, 28px);
+	font-weight: 700;
+	line-height: 1.1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.graph-grid-units {
+	color: var(--text-color-secondary, #768d99);
+	font-size: 12px;
+	font-weight: 500;
+	margin-left: 4px;
+}
+
+.graph-grid-item-name {
+	color: var(--text-color-secondary, #768d99);
+	font-size: 11px;
+	margin-top: 2px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.graph-grid-svg {
+	display: block;
+	height: 100%;
+	overflow: visible;
+	width: 100%;
+}
+
+.graph-grid-cell-line .graph-grid-body,
+.graph-grid-cell-sparkline .graph-grid-body {
+	justify-content: flex-end;
+}
+
+.graph-grid-sparkline-row {
+	align-items: flex-end;
+	display: flex;
+	gap: 8px;
+	height: 100%;
+}
+
+.graph-grid-sparkline-row .graph-grid-svg {
+	flex: 1;
+	height: 42px;
+	min-width: 0;
+}
+
+.graph-grid-sparkline-row .graph-grid-value {
+	flex: 0 0 auto;
+	font-size: 18px;
+}
+
+.graph-grid-bar-track {
+	background: var(--border-color, rgba(0, 0, 0, 0.08));
+	border-radius: 3px;
+	height: 14px;
+	overflow: hidden;
+	width: 100%;
+}
+
+.graph-grid-bar-fill {
+	border-radius: 3px;
+	height: 100%;
+	min-width: 2px;
+	transition: width 180ms ease;
+}
+
+.graph-grid-status {
+	align-items: center;
+	border-radius: 8px;
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	min-height: 64px;
+	padding: 8px;
+	text-align: center;
+	transition: background-color 180ms ease, color 180ms ease;
+}
+
+.graph-grid-status .graph-grid-value {
+	color: inherit;
+}
+
+.graph-grid-truncated {
+	color: var(--text-color-secondary, #768d99);
+	font-size: 11px;
+	padding: 4px 2px 0;
+	text-align: right;
+}
+
+/* Dark theme: rely on Zabbix CSS variables when present; provide fallbacks. */
+[theme="dark-theme"] .graph-grid-cell,
+.theme-dark .graph-grid-cell {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.1);
+}
+
+[theme="dark-theme"] .graph-grid-host,
+[theme="dark-theme"] .graph-grid-value,
+.theme-dark .graph-grid-host,
+.theme-dark .graph-grid-value {
+	color: #e8eef2;
+}
+
+[theme="dark-theme"] .graph-grid-item-name,
+[theme="dark-theme"] .graph-grid-units,
+[theme="dark-theme"] .graph-grid-placeholder,
+[theme="dark-theme"] .graph-grid-empty,
+.theme-dark .graph-grid-item-name,
+.theme-dark .graph-grid-units,
+.theme-dark .graph-grid-placeholder,
+.theme-dark .graph-grid-empty {
+	color: #9aafbb;
+}
+
+[theme="dark-theme"] .graph-grid-bar-track,
+.theme-dark .graph-grid-bar-track {
+	background: rgba(255, 255, 255, 0.12);
+}

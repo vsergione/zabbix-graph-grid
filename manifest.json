@@ -1,0 +1,52 @@
+{
+	"manifest_version": 2.0,
+	"id": "graph_grid",
+	"type": "widget",
+	"name": "Graph Grid",
+	"namespace": "GraphGrid",
+	"version": "1.0.0",
+	"author": "Sergiu Voicu",
+	"description": "Shows the same metric for every host in selected groups or matching tags as a dynamic grid of visualizations.",
+	"url": "https://github.com/vsergione/zabbix-graph-grid",
+	"widget": {
+		"name": "Graph Grid",
+		"size": {
+			"width": 24,
+			"height": 6
+		},
+		"js_class": "CWidgetGraphGrid",
+		"use_time_selector": true,
+		"refresh_rate": 60,
+		"in": {
+			"hostids": {
+				"type": "_hostids"
+			},
+			"groupids": {
+				"type": "_hostgroupids"
+			}
+		},
+		"out": [
+			{
+				"type": "_hostid"
+			},
+			{
+				"type": "_hostids"
+			},
+			{
+				"type": "_itemid"
+			},
+			{
+				"type": "_itemids"
+			}
+		]
+	},
+	"actions": {
+		"widget.graph_grid.view": {
+			"class": "WidgetView"
+		}
+	},
+	"assets": {
+		"js": ["class.widget.js"],
+		"css": ["widget.css"]
+	}
+}
