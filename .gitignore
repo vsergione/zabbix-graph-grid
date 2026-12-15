@@ -1,0 +1,31 @@
+# Packaging
+dist/
+*.zip
+*.tar.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Local env / Docker volumes
+.env
+.env.*
+!.env.example
+docker/data/
+docker/volumes/
+
+# Logs and temp
+*.log
+tmp/
+.cache/
+
+# PHP / Node leftovers (if used locally)
+vendor/
+node_modules/
+composer.lock
+package-lock.json
